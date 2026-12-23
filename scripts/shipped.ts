@@ -22,4 +22,9 @@ if (!existsSync(logs)) {
   console.error(`No Claude Code logs at ${logs}. Point --logs at your projects folder.`);
   process.exit(1);
 }
-process.stdout.write(formatReport(buildReport(logs, month), top));
+try {
+  process.stdout.write(formatReport(buildReport(logs, month), top));
+} catch (e) {
+  console.error((e as Error).message);
+  process.exit(1);
+}
