@@ -22,10 +22,11 @@ Both handshake files are gitignored. An `ANTHROPIC_API_KEY` is an optional power
 
 ## Verify the build
 `pnpm generate:verify` asserts the cost / coverage / timing / breakdown / no-fabrication invariants and
-exits non-zero on any breach. It is the real regression gate (there is no CI on the solo repo).
+exits non-zero on any breach. CI (`.github/workflows/test.yml`) runs `pnpm typecheck` and `pnpm test`, not
+this gate, because this gate needs a real log folder. Run it by hand.
 
 ## Framing caveat (read before sharing)
-"Works for any user" is validated only on **this** corpus (the transcripts that carry `message.usage`).
-Older Claude Code versions or different transcript schemas may not populate the same fields — validate on
-a second user's corpus before claiming universality in any shared copy. This caveat is part of the
-public-flip gate, not optional copy.
+The dashboard and `pnpm shipped` read `~/.claude/projects/`. They have been checked only on **one person's**
+logs (the transcripts that carry `message.usage`) and, for `pnpm shipped`, the made-up logs in
+`examples/shipped-logs/`. Older Claude Code versions or different transcript schemas may not populate the
+same fields. Validate on a second person's logs before claiming it works for everyone.
