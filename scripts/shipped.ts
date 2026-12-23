@@ -6,25 +6,34 @@
 import { existsSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
+import { parseArgs } from "node:util";
 import { buildReport, formatReport } from "./lib/shipped";
 
-function arg(name: string): string | undefined {
-  const i = process.argv.indexOf(name);
-  return i > -1 ? process.argv[i + 1] : undefined;
-}
-
-const now = new Date();
-const month = arg("--month") ?? `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
-const logs = arg("--logs") ?? join(process.env.CLAUDE_CONFIG_DIR ?? join(homedir(), ".claude"), "projects");
-const top = Number(arg("--top") ?? 15);
-
-if (!existsSync(logs)) {
-  console.error(`No Claude Code logs at ${logs}. Point --logs at your projects folder.`);
+const fail = (message: string): never => {
+  console.error(message);
   process.exit(1);
+};
+
+// Strict, so a mistyped option stops here instead of reporting on the wrong month or folder.
+function options() {
+  const args = process.argv.slice(2).filter((a) => a !== "--"); // `pnpm shipped -- --month ...`
+  try {
+    return parseArgs({ args, options: { month: { type: "string" }, logs: { type: "string" }, top: { type: "string" } } }).values;
+  } catch (e) {
+    return fail((e as Error).message);
+  }
 }
+
+const opts = options();
+const now = new Date();
+const month = opts.month ?? `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+const logs = opts.logs ?? join(process.env.CLAUDE_CONFIG_DIR ?? join(homedir(), ".claude"), "projects");
+const top = Number(opts.top ?? 15);
+if (!Number.isInteger(top) || top < 0) fail(`--top wants a whole number, got "${opts.top}"`);
+
+if (!existsSync(logs)) fail(`No Claude Code logs at ${logs}. Point --logs at your projects folder.`);
 try {
   process.stdout.write(formatReport(buildReport(logs, month), top));
 } catch (e) {
-  console.error((e as Error).message);
-  process.exit(1);
+  fail((e as Error).message);
 }

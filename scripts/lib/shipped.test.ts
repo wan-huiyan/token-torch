@@ -4,6 +4,7 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, utimesSync, readdirSync, 
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { spawnSync } from "node:child_process";
 import { buildReport, formatReport, splitCommand, prRefs, mergeRan, logShowsMerge, eachLine } from "./shipped";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -117,6 +118,19 @@ check("lines longer than one read are put back together", () => {
   const seen: string[] = [];
   eachLine(file, (l) => seen.push(l.toString("utf8")), 8);
   assert.deepEqual(seen, ["short", "a much longer line than the chunk", "", "tail without newline"]);
+});
+
+check("the command reads --month=, and stops on a mistyped option instead of reporting on something else", () => {
+  const cli = (...args: string[]) =>
+    spawnSync(process.execPath, ["--import", "tsx", join(ROOT, "scripts", "shipped.ts"), "--logs", logs, ...args], { cwd: ROOT, encoding: "utf8" });
+  const expected = readFileSync(join(ROOT, "examples", "shipped-output.txt"), "utf8");
+  assert.equal(cli("--month=2026-11").stdout, expected);
+  assert.equal(cli("--", "--month", "2026-11").stdout, expected);
+  for (const bad of [["--mnth", "2026-11"], ["--month"], ["--month", "2026-11", "--top", "abc"], ["2026-11"]]) {
+    const r = cli(...bad);
+    assert.equal(r.status, 1, bad.join(" "));
+    assert.equal(r.stdout, "", bad.join(" "));
+  }
 });
 
 console.log(`shipped.test: ${passed} checks passed`);
