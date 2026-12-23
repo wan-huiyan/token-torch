@@ -55,7 +55,7 @@ An estimate at list prices. On a Pro or Max plan you do not pay this per token.
 - One-hour cache writes are priced at the five-minute rate, so the estimate runs low where they are used.
 - It has been checked on one person's logs and the made-up ones. If you run it on yours, please [open an issue](https://github.com/wan-huiyan/token-torch/issues) saying whether the merged list is right.
 
-It reads every transcript changed since the month began, so with many gigabytes of logs allow a minute or more.
+It reads every transcript changed since the month began, so it is slow if your logs are very large.
 
 ## The dashboard
 
