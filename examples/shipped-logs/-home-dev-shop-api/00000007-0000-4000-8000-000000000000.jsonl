@@ -1,0 +1,5 @@
+{"type":"assistant","timestamp":"2026-11-12T11:00:00Z","cwd":"/home/dev/shop-api","message":{"id":"m7","model":"claude-sonnet-4-6","usage":{"input_tokens":0,"output_tokens":200000},"content":[]}}
+{"type":"assistant","timestamp":"2026-11-12T11:05:00Z","cwd":"/home/dev/shop-api","message":{"id":"call-t11","model":"claude-opus-4-8","usage":{"input_tokens":0,"output_tokens":0},"content":[{"type":"tool_use","id":"t11","name":"Bash","input":{"command":"gh pr create --title 'Faster search'"}}]}}
+{"type":"user","timestamp":"2026-11-12T11:05:05Z","message":{"content":[{"type":"tool_result","tool_use_id":"t11","content":"https://github.com/example-org/shop-api/pull/16","is_error":false}]}}
+{"type":"assistant","timestamp":"2026-11-12T11:30:00Z","cwd":"/home/dev/shop-api","message":{"id":"call-t12","model":"claude-opus-4-8","usage":{"input_tokens":0,"output_tokens":0},"content":[{"type":"tool_use","id":"t12","name":"Bash","input":{"command":"gh pr merge 16 --squash --delete-branch; git status"}}]}}
+{"type":"user","timestamp":"2026-11-12T11:30:05Z","message":{"content":[{"type":"tool_result","tool_use_id":"t12","content":"On branch main","is_error":false}]}}

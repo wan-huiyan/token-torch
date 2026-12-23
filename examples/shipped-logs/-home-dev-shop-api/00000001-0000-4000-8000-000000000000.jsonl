@@ -1,0 +1,6 @@
+{"type":"assistant","timestamp":"2026-11-03T09:00:00Z","cwd":"/home/dev/shop-api","message":{"id":"m1","model":"claude-opus-4-8","usage":{"input_tokens":0,"output_tokens":10},"content":[]}}
+{"type":"assistant","timestamp":"2026-11-03T09:00:01Z","cwd":"/home/dev/shop-api","message":{"id":"m1","model":"claude-opus-4-8","usage":{"input_tokens":0,"output_tokens":80000},"content":[]}}
+{"type":"assistant","timestamp":"2026-11-03T09:10:00Z","cwd":"/home/dev/shop-api","message":{"id":"call-t1","model":"claude-opus-4-8","usage":{"input_tokens":0,"output_tokens":0},"content":[{"type":"tool_use","id":"t1","name":"Bash","input":{"command":"gh pr create --title 'Add rate limits' --body 'x'"}}]}}
+{"type":"user","timestamp":"2026-11-03T09:10:05Z","message":{"content":[{"type":"tool_result","tool_use_id":"t1","content":"https://github.com/example-org/shop-api/pull/12","is_error":false}]}}
+{"type":"assistant","timestamp":"2026-11-03T09:40:00Z","cwd":"/home/dev/shop-api","message":{"id":"call-t2","model":"claude-opus-4-8","usage":{"input_tokens":0,"output_tokens":0},"content":[{"type":"tool_use","id":"t2","name":"Bash","input":{"command":"gh pr merge 12 --squash"}}]}}
+{"type":"user","timestamp":"2026-11-03T09:40:05Z","message":{"content":[{"type":"tool_result","tool_use_id":"t2","content":"","is_error":false}]}}

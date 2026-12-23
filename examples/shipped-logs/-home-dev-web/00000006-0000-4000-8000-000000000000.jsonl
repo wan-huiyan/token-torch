@@ -1,0 +1,5 @@
+{"type":"assistant","timestamp":"2026-11-09T16:00:00Z","cwd":"/home/dev/web","message":{"id":"m6","model":"claude-sonnet-4-6","usage":{"input_tokens":0,"output_tokens":100000},"content":[]}}
+{"type":"assistant","timestamp":"2026-11-09T16:05:00Z","cwd":"/home/dev/web","message":{"id":"call-t9","model":"claude-opus-4-8","usage":{"input_tokens":0,"output_tokens":0},"content":[{"type":"tool_use","id":"t9","name":"Bash","input":{"command":"gh pr create --title 'New checkout page'"}}]}}
+{"type":"user","timestamp":"2026-11-09T16:05:05Z","message":{"content":[{"type":"tool_result","tool_use_id":"t9","content":"https://github.com/example-org/web/pull/12","is_error":false}]}}
+{"type":"assistant","timestamp":"2026-11-09T16:30:00Z","cwd":"/home/dev/web","message":{"id":"call-t10","model":"claude-opus-4-8","usage":{"input_tokens":0,"output_tokens":0},"content":[{"type":"tool_use","id":"t10","name":"Bash","input":{"command":"gh pr merge 12 --squash"}}]}}
+{"type":"user","timestamp":"2026-11-09T16:30:05Z","message":{"content":[{"type":"tool_result","tool_use_id":"t10","content":"GraphQL: Pull Request is not mergeable (mergePullRequest)","is_error":true}]}}

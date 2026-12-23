@@ -1,0 +1,2 @@
+{"type":"assistant","timestamp":"2026-11-07T14:00:00Z","cwd":"/home/dev/shop-api","message":{"id":"m4","model":"claude-opus-4-8","usage":{"input_tokens":0,"output_tokens":120000},"content":[]}}
+{"type":"assistant","timestamp":"2026-11-08T09:00:00Z","cwd":"/home/dev/shop-api","message":{"id":"m5","model":"claude-opus-4-8","usage":{"input_tokens":0,"output_tokens":20000},"content":[]}}

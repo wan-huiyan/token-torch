@@ -1,21 +1,72 @@
 # Token Torch
 
-A personal-analytics dashboard for your own Claude Code usage — cost, time, cache,
-and "what shipped" — generated from your local `~/.claude/` corpus and served as a
-static SPA. All cost figures are estimates; honesty (fidelity badges, small-sample
-guards, estimate labels) is built in.
-
-> **Status: work in progress.** Today it works against the author's curated corpus;
-> portability to any user's `~/.claude/projects/` is in flight. A full setup/onboarding
-> guide is coming.
-
-## Run it
+**What did this month's Claude Code spend ship?** One command reads the session logs already on your computer and shows what each merged pull request cost.
 
 ```bash
+git clone https://github.com/wan-huiyan/token-torch && cd token-torch
 pnpm install
-pnpm generate    # reads your local Claude Code corpus → public/data/ (gitignored)
-pnpm preview     # build + serve the dashboard
+pnpm shipped
 ```
+
+Needs Node 20 or newer and pnpm. Nothing is uploaded and nothing is written.
+
+This is the output on the **made-up** logs in [examples/shipped-logs](examples/shipped-logs). Every name and number in it is synthetic. A test checks the command against these totals, worked out by hand:
+
+```bash
+TZ=UTC pnpm shipped --logs examples/shipped-logs --month 2026-11
+```
+
+```
+Claude Code spend that shipped, 2026-11 (local time)
+An estimate at list prices. On a Pro or Max plan you do not pay this per token.
+
+4 merged pull requests: $2.75 each
+
+  Merged (the log shows the merge)                   spend  sessions
+    example-org/shop-api#12                          $5.00         1
+    example-org/shop-api#16                          $3.00         1
+    example-org/shop-api#13                          $2.00         1
+    example-org/shop-api#15                          $1.00         1
+
+  No merge seen (maybe merged elsewhere)             spend  sessions
+    example-org/shop-api#14                          $2.00         1
+    example-org/web#12                               $1.50         1
+
+  Merged pull requests                              $11.00
+  No merge seen                                      $3.50
+  Sessions with no pull request                      $3.50
+  Month total (7 sessions)                          $18.00
+```
+
+### How it counts
+
+- **Logs:** `~/.claude/projects` (or `$CLAUDE_CONFIG_DIR/projects`). `--logs DIR` reads another folder, `--month 2026-11` picks a month, `--top 40` lists more pull requests.
+- **Cost:** each reply counted once, subagents included, at list prices per model family (`scripts/lib/pricing.ts`). If you are on a Pro or Max plan this is not what you pay.
+- **Which pull request:** a session belongs to a pull request if Claude Code recorded a link to it, or the session created or merged it. A session with several splits its spend equally.
+- **Month:** only spend inside the chosen month is counted. A pull request worked on across two months shows part of its cost here, and its merge may have happened after the month ended.
+- **Merged:** the log shows output saying it merged, a `gh pr merge` with no error in its output, or the pull request's merge commit in `git` output.
+
+### What it can get wrong
+
+- A pull request merged on the website, with no later trace in your logs, is listed under "No merge seen".
+- The last two "merged" signs are inferences, so it can call a pull request merged when it was not.
+- A session's whole spend goes to its pull requests, including unrelated work done in the same session.
+- A session that only reviewed or pushed to a pull request, with no recorded link, counts as "no pull request".
+- One-hour cache writes are priced at the five-minute rate, so the estimate runs low where they are used.
+- It has been checked on one person's logs and the made-up ones. If you run it on yours, please [open an issue](https://github.com/wan-huiyan/token-torch/issues) saying whether the merged list is right.
+
+It reads every transcript changed since the month began, so it is slow if your logs are very large.
+
+## The dashboard
+
+The same logs also drive a dashboard of cost, time and cache use, served as a static page. All cost figures are estimates, and it labels them as such.
+
+```bash
+pnpm generate    # reads ~/.claude/projects, writes public/data/ (gitignored)
+pnpm build && pnpm preview   # build and serve the dashboard
+```
+
+Its "what shipped" view counts a pull request as merged as soon as a merge command appears in the log, so it can disagree with `pnpm shipped`.
 
 Project-name grouping is configurable via a gitignored `scripts/lib/projects.local.json`
 (see `scripts/lib/projects.ts` for the format) so your real project names never enter
@@ -67,3 +118,7 @@ its answer to `insights.local.md`, then re-run `pnpm generate`.
 write the note itself via the Claude API (same no-fabrication gate). An invalid key simply falls
 back to the template — it never crashes generate. `insights.local.md` (if present **and valid**)
 takes precedence over the API path; an invalid local file falls back to the API path (then template).
+
+## License
+
+MIT, see [LICENSE](LICENSE). The bundled price table comes from [LiteLLM](https://github.com/BerriAI/litellm); its notice is in [litellm-prices.provenance.md](scripts/lib/litellm-prices.provenance.md).

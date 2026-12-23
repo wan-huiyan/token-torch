@@ -1,0 +1,19 @@
+Claude Code spend that shipped, 2026-11 (local time)
+An estimate at list prices. On a Pro or Max plan you do not pay this per token.
+
+4 merged pull requests: $2.75 each
+
+  Merged (the log shows the merge)                   spend  sessions
+    example-org/shop-api#12                          $5.00         1
+    example-org/shop-api#16                          $3.00         1
+    example-org/shop-api#13                          $2.00         1
+    example-org/shop-api#15                          $1.00         1
+
+  No merge seen (maybe merged elsewhere)             spend  sessions
+    example-org/shop-api#14                          $2.00         1
+    example-org/web#12                               $1.50         1
+
+  Merged pull requests                              $11.00
+  No merge seen                                      $3.50
+  Sessions with no pull request                      $3.50
+  Month total (7 sessions)                          $18.00
