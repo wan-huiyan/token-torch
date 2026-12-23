@@ -43,6 +43,7 @@ An estimate at list prices. On a Pro or Max plan you do not pay this per token.
 - **Logs:** `~/.claude/projects` (or `$CLAUDE_CONFIG_DIR/projects`). `--logs DIR` reads another folder, `--month 2026-11` picks a month, `--top 40` lists more pull requests.
 - **Cost:** each reply counted once, subagents included, at list prices per model family (`scripts/lib/pricing.ts`). If you are on a Pro or Max plan this is not what you pay.
 - **Which pull request:** a session belongs to a pull request if Claude Code recorded a link to it, or the session created or merged it. A session with several splits its spend equally.
+- **Month:** only spend inside the chosen month is counted. A pull request worked on across two months shows part of its cost here, and its merge may have happened after the month ended.
 - **Merged:** the log shows output saying it merged, a `gh pr merge` with no error in its output, or the pull request's merge commit in `git` output.
 
 ### What it can get wrong
@@ -62,7 +63,7 @@ The same logs also drive a dashboard of cost, time and cache use, served as a st
 
 ```bash
 pnpm generate    # reads ~/.claude/projects, writes public/data/ (gitignored)
-pnpm preview     # build and serve the dashboard
+pnpm build && pnpm preview   # build and serve the dashboard
 ```
 
 Its "what shipped" view counts a pull request as merged as soon as a merge command appears in the log, so it can disagree with `pnpm shipped`.
@@ -120,4 +121,4 @@ takes precedence over the API path; an invalid local file falls back to the API 
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE). The bundled price table comes from [LiteLLM](https://github.com/BerriAI/litellm); its notice is in [litellm-prices.provenance.md](scripts/lib/litellm-prices.provenance.md).

@@ -23,7 +23,8 @@ Both handshake files are gitignored. An `ANTHROPIC_API_KEY` is an optional power
 ## Verify the build
 `pnpm generate:verify` asserts the cost / coverage / timing / breakdown / no-fabrication invariants and
 exits non-zero on any breach. CI (`.github/workflows/test.yml`) runs `pnpm typecheck` and `pnpm test`, not
-this gate, because this gate needs a real log folder. Run it by hand.
+this gate, because this gate needs a real log folder. Run it by hand. It also exits with an error if no session in
+your logs has an observed `/effort` setting, even when the dashboard built correctly.
 
 ## Framing caveat (read before sharing)
 The dashboard and `pnpm shipped` read `~/.claude/projects/`. They have been checked only on **one person's**
