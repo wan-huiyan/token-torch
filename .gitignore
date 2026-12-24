@@ -1,28 +1,3 @@
 node_modules
-dist
 *.local
 .DS_Store
-# Generated data — produced by `npm run generate` from the local Claude Code corpus.
-# Personal usage data; never commit.
-public/data/
-
-# Local project-alias overrides — your real (possibly client) project names.
-# Keep them out of version control; the committed projects.ts ships generic.
-scripts/lib/projects.local.json
-scripts/lib/projects.local.ts
-scripts/lib/plan.local.json
-
-# local visual-verification artifacts
-.playwright-mcp/
-tt-*.png
-
-# incremental ingest cache (derived; regenerable)
-.cache/
-
-# Agent-handshake insights (#33): the emitted prompt + the agent's reply. Both carry
-# your real project names + cost figures (derived) → never commit; regenerated each run.
-insights-request.md
-insights.local.md
-# Agent-handshake per-session takeaways (#52): same — real project names + per-session figures.
-session-takeaways-request.md
-session-takeaways.local.md
