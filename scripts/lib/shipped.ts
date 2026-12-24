@@ -15,8 +15,7 @@
  * ========================================================================== */
 import { closeSync, openSync, readdirSync, readSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { priceUsd, familyOf, ratesForModel } from "./pricing";
-import { extractUsageTokens } from "./ingest";
+import { priceUsd, familyOf, ratesForModel, extractUsageTokens } from "./pricing";
 
 /* ---------- shell command reading ---------- */
 
